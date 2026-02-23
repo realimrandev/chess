@@ -1,0 +1,82 @@
+/* Chess board like reference (pure HTML + CSS) */
+
+:root{
+  --light:#f2f2f2;
+  --dark:#4b0e12;  /* deep maroon */
+  --frame:#b9b9b9;
+  --ink:#111;
+}
+
+*{ box-sizing:border-box; }
+
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  background:#ededed;
+  display:grid;
+  place-items:center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page{ padding:28px; }
+
+.frame{
+  background: var(--frame);
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.board{
+  width:min(86vmin, 760px);
+  aspect-ratio: 1 / 1;
+  display:grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border: 1px solid rgba(0,0,0,.2);
+}
+
+.sq{
+  display:grid;
+  place-items:center;
+  user-select:none;
+}
+
+.light{ background: var(--light); }
+.dark{ background: var(--dark); }
+
+.piece{
+  font-size: clamp(34px, 6vmin, 64px);
+  line-height: 1;
+  transform: translateY(-2%);
+}
+
+/* black pieces */
+.black{
+  color:#0c0c0c;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.15),
+    0 3px 10px rgba(0,0,0,.25);
+}
+
+/* white pieces (outlined look like screenshot) */
+.white{
+  color:#ffffff;
+  text-shadow:
+    0 0 0 #000,
+    1px 0 0 rgba(50,20,22,.55),
+    -1px 0 0 rgba(50,20,22,.55),
+    0 1px 0 rgba(50,20,22,.55),
+    0 -1px 0 rgba(50,20,22,.55),
+    1px 1px 0 rgba(50,20,22,.40),
+    -1px 1px 0 rgba(50,20,22,.40),
+    1px -1px 0 rgba(50,20,22,.40),
+    -1px -1px 0 rgba(50,20,22,.40);
+}
+
+.note{
+  margin: 14px 0 0;
+  text-align:center;
+  font-size: 13px;
+  color:#333;
+}
